@@ -25,7 +25,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="project1" />
+        <entry key="$PROJECT_DIR$" value="project2" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -45,23 +45,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000068085748" />
-      <entry key="S2" value="1.009083726599251" />
-      <entry key="S5" value="1.1525125637840279" />
-      <entry key="S10" value="1.3905285698794287" />
-      <entry key="S30" value="1.7334948133943264" />
-      <entry key="S60" value="2.0223943543269725" />
-      <entry key="M2" value="3.2844056710444884" />
-      <entry key="M5" value="7.2544935173855" />
-      <entry key="M10" value="12.528240081152095" />
-      <entry key="M15" value="16.57209542591646" />
-      <entry key="M30" value="23.882513799267926" />
-      <entry key="H1" value="30.116610839758312" />
-      <entry key="H2" value="34.438514749515726" />
-      <entry key="H4" value="37.03566264596927" />
-      <entry key="D1" value="39.47748072581027" />
-      <entry key="W1" value="39.92461441533721" />
+      <entry key="MS100" value="1.6285066872609142" />
+      <entry key="MS500" value="1.9113012868418044" />
+      <entry key="S2" value="1.9859223176395093" />
+      <entry key="S5" value="2.1418573887586394" />
+      <entry key="S10" value="2.3840858074142135" />
+      <entry key="S30" value="2.7308133896621865" />
+      <entry key="S60" value="3.020829597722232" />
+      <entry key="M2" value="4.2831348284099855" />
+      <entry key="M5" value="8.253370587884852" />
+      <entry key="M10" value="13.527270414917016" />
+      <entry key="M15" value="17.571240311999254" />
+      <entry key="M30" value="24.881897626935615" />
+      <entry key="H1" value="31.11622233078071" />
+      <entry key="H2" value="35.43829261769324" />
+      <entry key="H4" value="38.03554320393516" />
+      <entry key="D1" value="40.47745950627663" />
+      <entry key="W1" value="40.92461134964045" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -83,23 +83,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9659363289248455" />
-      <entry key="MS500" value="0.9930925021892136" />
-      <entry key="S2" value="1.007333489743961" />
-      <entry key="S5" value="1.1516928531336386" />
-      <entry key="S10" value="1.3900196738414017" />
-      <entry key="S30" value="1.7332777194411175" />
-      <entry key="S60" value="2.022269054865321" />
-      <entry key="M2" value="3.28431113573853" />
-      <entry key="M5" value="7.2544148558039" />
-      <entry key="M10" value="12.528170812801864" />
-      <entry key="M15" value="16.57203316423616" />
-      <entry key="M30" value="23.882467656865053" />
-      <entry key="H1" value="30.116581169547125" />
-      <entry key="H2" value="34.438497581227075" />
-      <entry key="H4" value="37.035653352984916" />
-      <entry key="D1" value="39.47747906510971" />
-      <entry key="W1" value="39.924614175156705" />
+      <entry key="MS100" value="1.2356041294584377" />
+      <entry key="MS500" value="1.8163077496733153" />
+      <entry key="S2" value="1.9612593428233367" />
+      <entry key="S5" value="2.13180008608584" />
+      <entry key="S10" value="2.3789459502378043" />
+      <entry key="S30" value="2.729049800391802" />
+      <entry key="S60" value="3.0199306803268513" />
+      <entry key="M2" value="4.282653397384595" />
+      <entry key="M5" value="8.25313714759037" />
+      <entry key="M10" value="13.527123753488299" />
+      <entry key="M15" value="17.571126453906164" />
+      <entry key="M30" value="24.881825685577663" />
+      <entry key="H1" value="31.11617976079629" />
+      <entry key="H2" value="35.438268999416536" />
+      <entry key="H4" value="38.03553068592618" />
+      <entry key="D1" value="40.477457308067144" />
+      <entry key="W1" value="40.92461103267283" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,6 +121,7 @@
     &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;12.1&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -172,7 +173,8 @@
     <MESSAGE value="bb" />
     <MESSAGE value="v" />
     <MESSAGE value="ии" />
-    <option name="LAST_COMMIT_MESSAGE" value="ии" />
+    <MESSAGE value="тт" />
+    <option name="LAST_COMMIT_MESSAGE" value="тт" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
