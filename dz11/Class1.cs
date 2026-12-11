@@ -1,101 +1,88 @@
 ﻿using System;
 
-class ComplexNumber : IEquatable<ComplexNumber>
+delegate int BookComparison(Book first, Book second);
+
+class Book
 {
-    private double real;
-    private double imaginary;
+    public string Title { get; }
+    public string Author { get; }
+    public string Publisher { get; }
 
-    public ComplexNumber(double real, double imaginary)
+    public Book(string title, string author, string publisher)
     {
-        this.real = real;
-        this.imaginary = imaginary;
-    }
-
-    public static ComplexNumber operator +(
-        ComplexNumber left, ComplexNumber right)
-    {
-        return new ComplexNumber(
-            left.real + right.real,
-            left.imaginary + right.imaginary);
-    }
-
-    public static ComplexNumber operator -(
-        ComplexNumber left, ComplexNumber right)
-    {
-        return new ComplexNumber(
-            left.real - right.real,
-            left.imaginary - right.imaginary);
-    }
-
-    public static ComplexNumber operator *(
-        ComplexNumber left, ComplexNumber right)
-    {
-        // (a + bi)(c + di) = (ac - bd) + (ad + bc)i
-        return new ComplexNumber(
-            left.real * right.real - left.imaginary * right.imaginary,
-            left.real * right.imaginary + left.imaginary * right.real);
-    }
-
-    public static bool operator ==(
-        ComplexNumber left, ComplexNumber right)
-    {
-        if (ReferenceEquals(left, right))
-            return true;
-
-        if (left is null || right is null)
-            return false;
-
-        return left.real == right.real
-            && left.imaginary == right.imaginary;
-    }
-
-    public static bool operator !=(
-        ComplexNumber left, ComplexNumber right)
-    {
-        return !(left == right);
-    }
-
-    public bool Equals(ComplexNumber other)
-    {
-        return other is not null
-            && real == other.real
-            && imaginary == other.imaginary;
-    }
-
-    public override bool Equals(object obj)
-    {
-        return obj is ComplexNumber other && Equals(other);
-    }
-
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(real, imaginary);
+        Title = title;
+        Author = author;
+        Publisher = publisher;
     }
 
     public override string ToString()
     {
-        if (imaginary < 0)
-            return $"{real} - {Math.Abs(imaginary)}i";
+        return $"«{Title}» — {Author}, издательство: {Publisher}";
+    }
+}
 
-        return $"{real} + {imaginary}i";
+class BookCollection
+{
+    private Book[] books;
+
+    public BookCollection(Book[] books)
+    {
+        this.books = (Book[])books.Clone();
+    }
+
+    public void Sort(BookComparison comparison)
+    {
+        Array.Sort(books, (first, second) => comparison(first, second));
+    }
+
+    public void Print()
+    {
+        foreach (Book book in books)
+            Console.WriteLine(book);
     }
 }
 
 class Program
 {
+    static int CompareByTitle(Book first, Book second)
+    {
+        return StringComparer.CurrentCultureIgnoreCase.Compare(
+            first.Title, second.Title);
+    }
+
+    static int CompareByAuthor(Book first, Book second)
+    {
+        return StringComparer.CurrentCultureIgnoreCase.Compare(
+            first.Author, second.Author);
+    }
+
+    static int CompareByPublisher(Book first, Book second)
+    {
+        return StringComparer.CurrentCultureIgnoreCase.Compare(
+            first.Publisher, second.Publisher);
+    }
+
     static void Main()
     {
-        ComplexNumber first = new ComplexNumber(3, 2);
-        ComplexNumber second = new ComplexNumber(1, 4);
+        Book[] books =
+        {
+            new Book("Война и мир", "Лев Толстой", "Азбука"),
+            new Book("Преступление и наказание", "Фёдор Достоевский", "Эксмо"),
+            new Book("Мастер и Маргарита", "Михаил Булгаков", "АСТ")
+        };
 
-        Console.WriteLine($"Первое число: {first}");
-        Console.WriteLine($"Второе число: {second}");
-        Console.WriteLine($"Сложение: {first + second}");
-        Console.WriteLine($"Вычитание: {first - second}");
-        Console.WriteLine($"Умножение: {first * second}");
-        Console.WriteLine($"Равны ли числа: {first == second}");
+        BookCollection collection = new BookCollection(books);
 
-        ComplexNumber copy = new ComplexNumber(3, 2);
-        Console.WriteLine($"Первое число равно копии: {first == copy}");
+        Console.WriteLine("Сортировка по названию:");
+        collection.Sort(CompareByTitle);
+        collection.Print();
+
+        Console.WriteLine("\nСортировка по автору:");
+        collection.Sort(CompareByAuthor);
+        collection.Print();
+
+        Console.WriteLine("\nСортировка по издательству:");
+        collection.Sort(CompareByPublisher);
+        collection.Print();
     }
 }
