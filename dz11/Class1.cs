@@ -1,133 +1,162 @@
 ﻿using System;
 
-enum AccountType
+class Rational
 {
-    Текущий,
-    Сберегательный
-}
+    private int numerator;
+    private int denominator;
 
-class BankAccount
-{
-    private static int lastNumber = 1000;
-
-    private int accountNumber;
-    private double balance;
-    private AccountType type;
-
-    public BankAccount()
+    public Rational(int numerator, int denominator)
     {
-        lastNumber++;
-        accountNumber = lastNumber;
-        balance = 0;
-        type = AccountType.Текущий;
+        if (denominator == 0)
+            throw new ArgumentException("Знаменатель не может быть равен нулю.");
+
+        this.numerator = numerator;
+        this.denominator = denominator;
+        Normalize();
     }
 
-    public int AccountNumber
+    private void Normalize()
     {
-        get { return accountNumber; }
-    }
-
-    public double Balance
-    {
-        get { return balance; }
-    }
-
-    public AccountType Type
-    {
-        get { return type; }
-        set { type = value; }
-    }
-
-    public void SetData(double sum, AccountType accountType)
-    {
-        if (sum >= 0)
+        if (denominator < 0)
         {
-            balance = sum;
-            type = accountType;
+            numerator = -numerator;
+            denominator = -denominator;
         }
+
+        int gcd = Gcd(Math.Abs(numerator), Math.Abs(denominator));
+        numerator /= gcd;
+        denominator /= gcd;
     }
 
-    public void Deposit(double sum)
+    private static int Gcd(int a, int b)
     {
-        if (sum > 0)
+        while (b != 0)
         {
-            balance += sum;
-            Console.WriteLine($"Пополнение на {sum} рублей выполнено.");
+            int remainder = a % b;
+            a = b;
+            b = remainder;
         }
-        else
-        {
-            Console.WriteLine("Некорректная сумма.");
-        }
-    }
 
-    public void Withdraw(double sum)
-    {
-        if (sum > 0 && sum <= balance)
-        {
-            balance -= sum;
-            Console.WriteLine($"Снято {sum} рублей.");
-        }
-        else
-        {
-            Console.WriteLine("Недостаточно средств или некорректная сумма.");
-        }
-    }
-
-    public override bool Equals(object obj)
-    {
-        if (obj is not BankAccount other)
-            return false;
-
-        return AccountNumber == other.AccountNumber
-            && Balance.Equals(other.Balance)
-            && Type == other.Type;
-    }
-
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(AccountNumber, Balance, Type);
+        return a == 0 ? 1 : a;
     }
 
     public override string ToString()
     {
-        return $"Счёт №{AccountNumber}, баланс: {Balance} руб., тип: {Type}";
+        return denominator == 1
+            ? numerator.ToString()
+            : $"{numerator}/{denominator}";
     }
 
-    public static bool operator ==(BankAccount left, BankAccount right)
+    public override bool Equals(object obj)
+    {
+        return obj is Rational other
+            && numerator == other.numerator
+            && denominator == other.denominator;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(numerator, denominator);
+    }
+
+    public static bool operator ==(Rational left, Rational right)
     {
         if (ReferenceEquals(left, right))
             return true;
-
         if (left is null || right is null)
             return false;
-
         return left.Equals(right);
     }
 
-    public static bool operator !=(BankAccount left, BankAccount right)
+    public static bool operator !=(Rational left, Rational right) => !(left == right);
+
+    public static bool operator <(Rational left, Rational right) =>
+        (long)left.numerator * right.denominator < (long)right.numerator * left.denominator;
+
+    public static bool operator >(Rational left, Rational right) => right < left;
+    public static bool operator <=(Rational left, Rational right) => !(left > right);
+    public static bool operator >=(Rational left, Rational right) => !(left < right);
+
+    public static Rational operator +(Rational left, Rational right) =>
+        new Rational(
+            left.numerator * right.denominator + right.numerator * left.denominator,
+            left.denominator * right.denominator);
+
+    public static Rational operator -(Rational left, Rational right) =>
+        new Rational(
+            left.numerator * right.denominator - right.numerator * left.denominator,
+            left.denominator * right.denominator);
+
+    public static Rational operator *(Rational left, Rational right) =>
+        new Rational(left.numerator * right.numerator, left.denominator * right.denominator);
+
+    public static Rational operator /(Rational left, Rational right)
     {
-        return !(left == right);
+        if (right.numerator == 0)
+            throw new DivideByZeroException("Нельзя делить на ноль.");
+
+        return new Rational(
+            left.numerator * right.denominator,
+            left.denominator * right.numerator);
     }
+
+    public static Rational operator %(Rational left, Rational right)
+    {
+        Rational quotient = left / right;
+        int wholePart = (int)((double)quotient.numerator / quotient.denominator);
+        return left - new Rational(wholePart, 1) * right;
+    }
+
+    public static Rational operator ++(Rational value) =>
+        new Rational(value.numerator + value.denominator, value.denominator);
+
+    public static Rational operator --(Rational value) =>
+        new Rational(value.numerator - value.denominator, value.denominator);
+
+    public static implicit operator Rational(int value) => new Rational(value, 1);
+    public static explicit operator int(Rational value) =>
+        value.numerator / value.denominator;
+
+    public static implicit operator Rational(float value)
+    {
+        const int precision = 10000;
+        return new Rational((int)Math.Round(value * precision), precision);
+    }
+
+    public static explicit operator float(Rational value) =>
+        (float)value.numerator / value.denominator;
 }
 
 class Program
 {
     static void Main()
     {
-        BankAccount account1 = new BankAccount();
-        account1.SetData(5000, AccountType.Сберегательный);
+        Rational first = new Rational(1, 2);
+        Rational second = new Rational(1, 3);
 
-        BankAccount account2 = new BankAccount();
-        account2.SetData(5000, AccountType.Сберегательный);
+        Console.WriteLine($"Первое число: {first}");
+        Console.WriteLine($"Второе число: {second}");
+        Console.WriteLine($"Сложение: {first + second}");
+        Console.WriteLine($"Вычитание: {first - second}");
+        Console.WriteLine($"Умножение: {first * second}");
+        Console.WriteLine($"Деление: {first / second}");
+        Console.WriteLine($"Остаток: {first % second}");
+        Console.WriteLine($"first == second: {first == second}");
+        Console.WriteLine($"first > second: {first > second}");
 
-        Console.WriteLine(account1);
-        Console.WriteLine(account2);
+        first++;
+        Console.WriteLine($"После first++: {first}");
+        second--;
+        Console.WriteLine($"После second--: {second}");
 
-        Console.WriteLine($"account1 == account1: {account1 == account1}");
-        Console.WriteLine($"account1 == account2: {account1 == account2}");
-        Console.WriteLine($"account1.Equals(account2): {account1.Equals(account2)}");
-        Console.WriteLine($"account1 != account2: {account1 != account2}");
-        Console.WriteLine(
-            $"Хеши совпадают: {account1.GetHashCode() == account2.GetHashCode()}");
+        Rational fromInt = 5;
+        Rational fromFloat = (Rational)1.25f;
+        int asInt = (int)new Rational(7, 2);
+        float asFloat = (float)new Rational(3, 2);
+
+        Console.WriteLine($"Из int: {fromInt}");
+        Console.WriteLine($"Из float: {fromFloat}");
+        Console.WriteLine($"Дробь 7/2 в int: {asInt}");
+        Console.WriteLine($"Дробь 3/2 в float: {asFloat}");
     }
 }
